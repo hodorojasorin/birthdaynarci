@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<title>La mulți ani Narci!</title>
+<style>
+  @keyframes rapidPulse {
+    0%   { transform: scale(1);    }
+    20%  { transform: scale(1.5);  }
+    40%  { transform: scale(0.85); }
+    60%  { transform: scale(1.6);  }
+    80%  { transform: scale(0.9);  }
+    100% { transform: scale(1.4);  }
+  }
+  #slideshow {
+    width: 200px;
+    height: 200px;
+    object-fit: cover;
+    border: 5px solid #f0f;
+    animation: rapidPulse 0.35s ease-in-out infinite;
+    margin-top: 80px;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+  }
+</style>
+</head>
+<body style="background:#fff;color:#000;text-align:center;font-family:monospace;padding:40px;overflow-x:hidden;">
+
+<audio id="music" loop>
+  <source src="ian.mp3" type="audio/mpeg">
+</audio>
+
+<p id="story-text" style="font-size:20px;max-width:700px;margin:0 auto 40px;line-height:1.8;min-height:120px;"></p>
+<img id="slideshow" src="narci/main.jpeg" alt="Narci">
+
+<script>
+const images = [
+  'narci/26A366C3-8714-4638-A3F3-B64A17CDCD9E.jpeg',
+  'narci/B45C60B8-E9DE-440A-AE39-E925F6EC9736.jpeg',
+  'narci/IMG_2640.jpeg',
+  'narci/IMG_2642.jpeg',
+  'narci/IMG_6825.jpeg',
+  'narci/IMG_6858.jpeg',
+  'narci/IMG_6896.jpeg',
+  'narci/IMG_7103.jpeg',
+  'narci/IMG_7105.jpeg',
+  'narci/IMG_8020.jpeg',
+  'narci/IMG_8021.jpeg',
+  'narci/IMG_8832.jpeg',
+  'narci/IMG_8837.jpeg',
+  'narci/IMG_8882.jpeg',
+  'narci/IMG_8883.jpeg',
+  'narci/IMG_8884.jpeg',
+  'narci/main.jpeg',
+  'narci/sleeping.jpeg',
+  'narci/whattheheck.jpeg',
+  'manhorse.JPG'
+];
+
+window.onload = function() {
+  document.getElementById('music').play().catch(() => {});
+
+  const text = "Dar în final, totul a revenit la normal, iar Narci a putut sărbători majoratul cu ultimul mesaj de la Sorin, editorul său, scenaristul de pe live-urile ei, prieten de la naștere, de la omul care a realizat cel mai smecher website si care e kinda funny 😜";
+
+  let idx = 1;
+  setInterval(function() {
+    document.getElementById('slideshow').src = images[idx % images.length];
+    idx++;
+  }, 220);
+
+  typeText('story-text', text, 55, null);
+};
+
+function typeText(id, text, speed, cb) {
+  const el = document.getElementById(id);
+  let i = 0;
+  const t = setInterval(function() {
+    if (i < text.length) {
+      el.textContent += text[i++];
+    } else {
+      clearInterval(t);
+      if (cb) cb();
+    }
+  }, speed);
+}
+</script>
+</body>
+</html>

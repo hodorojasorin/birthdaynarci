@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<title>Trump oprește războaiele</title>
+</head>
+<body style="background:#fff;color:#000;text-align:center;font-family:monospace;padding:40px;">
+
+<audio id="music" loop>
+  <source src="imn.mp3" type="audio/mpeg">
+</audio>
+
+<p id="story-text" style="font-size:20px;max-width:700px;margin:0 auto 30px;line-height:1.8;min-height:120px;"></p>
+<img id="trump-img" src="trump.webp" style="display:none;width:380px;height:380px;object-fit:cover;border:4px solid #00f;margin-bottom:20px;">
+<br>
+<button id="btn-continue" style="display:none;font-size:20px;padding:16px 32px;margin-top:20px;cursor:pointer;background:#00f;color:#fff;border:none;font-weight:bold;" onclick="window.location.href='4.html'">
+  Continuă ➡️
+</button>
+
+<script>
+window.onload = function() {
+  document.getElementById('music').play().catch(() => {});
+
+  typeStages('story-text', [
+    { text: "Vestea s-a răspândit atât de mult încât a traversat oceanul și a ajuns la urechile lui " },
+    {
+      action: function() { document.getElementById('trump-img').style.display = 'inline-block'; },
+      pause: 500,
+      text: "Donald Duck. Președintele Statelor Unite a convocat de urgență o "
+    },
+    {
+      action: function() { document.getElementById('trump-img').src = 'trumpangry.webp'; },
+      pause: 300,
+      text: "conferință de presă și a anunțat că oprește toate războaiele din lume și că declară ziua lui Narci ZI NAȚIONALĂ în Statele Unite ale Americii. \""
+    },
+    {
+      action: function() { document.getElementById('trump-img').src = 'trump3.jpg'; },
+      pause: 300,
+      text: "It's the biggest birthday, believe me!\", a declarat el."
+    }
+  ], 50, function() {
+    setTimeout(function() {
+      document.getElementById('btn-continue').style.display = 'inline-block';
+    }, 2500);
+  });
+};
+
+function typeStages(id, stages, speed, onDone) {
+  const el = document.getElementById(id);
+  function runStage(idx) {
+    if (idx >= stages.length) { if (onDone) onDone(); return; }
+    const s = stages[idx];
+    if (s.action) s.action();
+    setTimeout(function() {
+      let i = 0;
+      const t = setInterval(function() {
+        if (i < s.text.length) {
+          el.textContent += s.text[i++];
+        } else {
+          clearInterval(t);
+          runStage(idx + 1);
+        }
+      }, speed);
+    }, s.pause || 0);
+  }
+  runStage(0);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ro">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Vestea ajunge la Seii</title>
+  </head>
+  <body
+    style="
+      background: #fff;
+      color: #000;
+      text-align: center;
+      font-family: monospace;
+      padding: 40px;
+    "
+  >
+    <audio id="music" loop>
+      <source src="selly.mp3" type="audio/mpeg" />
+    </audio>
+
+    <p
+      id="story-text"
+      style="
+        font-size: 20px;
+        max-width: 700px;
+        margin: 0 auto 30px;
+        line-height: 1.8;
+        min-height: 120px;
+      "
+    ></p>
+
+    <div id="imgs">
+      <img
+        id="img-selly"
+        src="selly.webp"
+        style="
+          display: none;
+          width: 380px;
+          height: 380px;
+          object-fit: cover;
+          margin: 10px;
+          border: 3px solid #0f0;
+        "
+      />
+      <img
+        id="img-buzzhouse"
+        src="buzzhouse.webp"
+        style="
+          display: none;
+          width: 380px;
+          height: 380px;
+          object-fit: cover;
+          margin: 10px;
+          border: 3px solid #0af;
+        "
+      />
+    </div>
+
+    <button
+      id="btn-continue"
+      style="
+        display: none;
+        font-size: 20px;
+        padding: 16px 32px;
+        margin-top: 30px;
+        cursor: pointer;
+        background: #0f0;
+        color: #000;
+        border: none;
+        font-weight: bold;
+      "
+      onclick="window.location.href = '3.html'"
+    >
+      Continuă ➡️
+    </button>
+
+    <script>
+      window.onload = function () {
+        document
+          .getElementById("music")
+          .play()
+          .catch(() => {});
+
+        typeStages(
+          "story-text",
+          [
+            {
+              text: "Vestea s-a răspândit până în 2016 și a ajuns la urechile lui ",
+            },
+            {
+              action: function () {
+                document.getElementById("img-selly").style.display =
+                  "inline-block";
+              },
+              pause: 500,
+              text: "Seii, cel mai mare streamer din camera lui. Când a auzit că Narci împlinește UNC, Seii a zis: ,,Am nevoie sa intre in Buzz House” ,,vreau hype și cineva ca să distrugă toată cazarea într-o noapte”",
+            },
+            {
+              action: function () {
+                document.getElementById("img-buzzhouse").style.display =
+                  "inline-block";
+              },
+              pause: 500,
+              text: "",
+            },
+          ],
+          50,
+          function () {
+            setTimeout(function () {
+              document.getElementById("btn-continue").style.display =
+                "inline-block";
+            }, 2500);
+          },
+        );
+      };
+
+      function typeStages(id, stages, speed, onDone) {
+        const el = document.getElementById(id);
+        function runStage(idx) {
+          if (idx >= stages.length) {
+            if (onDone) onDone();
+            return;
+          }
+          const s = stages[idx];
+          if (s.action) s.action();
+          setTimeout(function () {
+            let i = 0;
+            const t = setInterval(function () {
+              if (i < s.text.length) {
+                el.textContent += s.text[i++];
+              } else {
+                clearInterval(t);
+                runStage(idx + 1);
+              }
+            }, speed);
+          }, s.pause || 0);
+        }
+        runStage(0);
+      }
+    </script>
+  </body>
+</html>

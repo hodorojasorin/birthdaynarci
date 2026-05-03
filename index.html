@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<title>Știrile zilei</title>
+</head>
+<body style="background:#fff;color:#000;text-align:center;font-family:monospace;padding:40px;">
+
+<audio id="music" loop>
+  <source src="fundal.mp3" type="audio/mpeg">
+</audio>
+
+<div id="start-section">
+  <br><br><br>
+  <button id="btn-start" onclick="startStory()"
+    style="font-size:24px;padding:20px 40px;cursor:pointer;background:#ff0;color:#000;border:none;font-weight:bold;">
+    📻 Află știrile de la țigănași
+  </button>
+</div>
+
+<div id="reveal-section" style="display:none;">
+  <p id="reveal-text" style="font-size:22px;font-weight:bold;max-width:700px;margin:0 auto;line-height:1.6;min-height:100px;"></p>
+  <img id="manhorse" src="manhorse.JPG" style="display:none;width:380px;height:380px;object-fit:cover;margin-top:30px;border:4px solid #ff0;">
+  <br>
+  <button id="btn-spread" style="display:none;font-size:22px;padding:18px 36px;margin-top:30px;cursor:pointer;background:#f00;color:#fff;border:none;font-weight:bold;" onclick="window.location.href='2.html'">
+    📢 Răspândește vestea
+  </button>
+</div>
+
+<script>
+function startStory() {
+  const music = document.getElementById('music');
+  music.play().catch(() => {});
+  document.getElementById('start-section').style.display = 'none';
+  document.getElementById('reveal-section').style.display = 'block';
+  document.getElementById('manhorse').style.display = 'inline-block';
+
+  const text = "RĂSPÂNDIȚI VESTEA VERILOR CĂ ESTE ZIUA LU NARCI, INFLUENCERIȚA NOASTRĂ DEVINE UNC!";
+  setTimeout(function() {
+    typeText('reveal-text', text, 70, function() {
+      setTimeout(function() {
+        document.getElementById('btn-spread').style.display = 'inline-block';
+      }, 1000);
+    });
+  }, 800);
+}
+
+function typeText(id, text, speed, cb) {
+  const el = document.getElementById(id);
+  let i = 0;
+  const t = setInterval(() => {
+    if (i < text.length) {
+      el.textContent += text[i++];
+    } else {
+      clearInterval(t);
+      if (cb) cb();
+    }
+  }, speed);
+}
+</script>
+</body>
+</html>
